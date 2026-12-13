@@ -1,0 +1,124 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Complete remote merge and restore work",
+      "type": "shell",
+      "command": "git checkout --theirs README.md; git add README.md; git -c core.editor=true commit --no-edit; git stash pop",
+      "isBackground": false,
+      "problemMatcher": []
+    },
+    {
+      "label": "Resolve stash conflicts and stage feature only",
+      "type": "shell",
+      "command": "git checkout --theirs -- src/routes/__root.tsx src/routes/beats_.$slug.tsx; git checkout --ours -- README.md src/components/site/BeatAssistant.tsx src/components/site/BeatCard.tsx src/components/site/PlayerBar.tsx src/components/site/YoutubeEmbed.tsx src/lib/player.test.ts src/lib/player.tsx src/lib/youtube.test.ts src/lib/youtube.ts src/routes/beats.tsx src/routes/index.tsx; git reset; git add -- src/routes/__root.tsx src/routes/beats_.$slug.tsx src/styles.css vite.config.ts src/lib/beat-social.ts src/lib/beat-social.test.ts src/components/site/PwaSplashScreen.tsx; git diff --cached --stat; git diff --cached --check",
+      "isBackground": false,
+      "problemMatcher": []
+    },
+    {
+      "label": "Stage feature route safely",
+      "type": "shell",
+      "command": "git checkout --theirs -- 'src/routes/beats_.$slug.tsx'; git reset; git add -- 'src/routes/__root.tsx' 'src/routes/beats_.$slug.tsx' src/styles.css vite.config.ts src/lib/beat-social.ts src/lib/beat-social.test.ts src/components/site/PwaSplashScreen.tsx; git diff --cached --stat; git diff --cached --check",
+      "isBackground": false,
+      "problemMatcher": []
+    },
+    {
+      "label": "Verify beat route and staged feature",
+      "type": "shell",
+      "command": "git --no-pager status --short -- 'src/routes/beats_.$slug.tsx' src/routes/__root.tsx src/lib/beat-social.ts src/components/site/PwaSplashScreen.tsx; git --no-pager diff -- 'src/routes/beats_.$slug.tsx' | Select-Object -First 180",
+      "isBackground": false,
+      "problemMatcher": []
+    },
+    {
+      "label": "Format and validate feature after merge",
+      "type": "shell",
+      "command": "npm.cmd exec -- prettier --write 'src/routes/beats_.$slug.tsx' src/lib/beat-social.ts src/components/site/PwaSplashScreen.tsx src/routes/__root.tsx src/styles.css vite.config.ts; npm.cmd test -- src/lib/beat-social.test.ts; npm.cmd run build",
+      "isBackground": false,
+      "problemMatcher": []
+    },
+    {
+      "label": "Commit feature and push merged branch",
+      "type": "shell",
+      "command": "git add -- 'src/routes/beats_.$slug.tsx'; git diff --cached --stat; git diff --cached --check; git commit -m 'Add dynamic beat social metadata and PWA splash' -m 'Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>'; git push origin main",
+      "isBackground": false,
+      "problemMatcher": []
+    },
+    {
+      "label": "Deploy verified main production",
+      "type": "shell",
+      "command": "npm.cmd exec -- vercel --prod --yes",
+      "isBackground": false,
+      "problemMatcher": []
+    },
+    {
+      "label": "Verify final Git state",
+      "type": "shell",
+      "command": "git --no-pager status --short --branch; git --no-pager log -3 --oneline",
+      "isBackground": false,
+      "problemMatcher": []
+    },
+    {
+      "label": "Curl final production beat page",
+      "type": "shell",
+      "command": "npm.cmd exec -- vercel curl https://dany-beat-liart.vercel.app/beats/alliance-afro-drill-type-beat-2026-emotional-afro-drill-inst",
+      "isBackground": false,
+      "problemMatcher": []
+    },
+    {
+      "label": "Check Git push status",
+      "type": "shell",
+      "command": "git --no-pager status --short --branch; git --no-pager log -1 --format='%H%n%s'",
+      "isBackground": false,
+      "problemMatcher": []
+    },
+    {
+      "label": "Inspect final deployment logs",
+      "type": "shell",
+      "command": "npm.cmd exec -- vercel inspect dany-beat-obvkmv5y6-johncflanmlanm-prog.vercel.app --logs",
+      "isBackground": false,
+      "problemMatcher": []
+    },
+    {
+      "label": "List project server environment names",
+      "type": "shell",
+      "command": "npm.cmd exec -- vercel env ls --scope johncflanmlanm-prog --project dany-beat",
+      "isBackground": false,
+      "problemMatcher": []
+    },
+    {
+      "label": "Check local environment availability safely",
+      "type": "shell",
+      "command": "if (Test-Path .env) { 'env:yes' } else { 'env:no' }; if (Test-Path .env.local) { 'envlocal:yes' } else { 'envlocal:no' }; if ($env:SUPABASE_URL) { 'process-url:yes' } else { 'process-url:no' }; if ($env:SUPABASE_PUBLISHABLE_KEY) { 'process-key:yes' } else { 'process-key:no' }",
+      "isBackground": false,
+      "problemMatcher": []
+    },
+    {
+      "label": "Configure Supabase public variables",
+      "type": "shell",
+      "command": "npm.cmd exec -- vercel env add VITE_SUPABASE_URL production; npm.cmd exec -- vercel env add VITE_SUPABASE_ANON_KEY production; npm.cmd exec -- vercel env add SUPABASE_URL production; npm.cmd exec -- vercel env add SUPABASE_ANON_KEY production",
+      "isBackground": false,
+      "problemMatcher": []
+    },
+    {
+      "label": "Redeploy with Supabase environment variables",
+      "type": "shell",
+      "command": "npm.cmd exec -- vercel --prod --yes",
+      "isBackground": false,
+      "problemMatcher": []
+    },
+    {
+      "label": "Verify environment and Git final state",
+      "type": "shell",
+      "command": "npm.cmd exec -- vercel env ls --scope johncflanmlanm-prog --project dany-beat; git --no-pager status --short --branch",
+      "isBackground": false,
+      "problemMatcher": []
+    },
+    {
+      "label": "Read runtime logs for loader failure",
+      "type": "shell",
+      "command": "npm.cmd exec -- vercel logs dany-beat-liart.vercel.app --since 15m",
+      "isBackground": false,
+      "problemMatcher": []
+    }
+  ]
+}
